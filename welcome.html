@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: "#6366F1",
+                        secondary: "#8B5CF6"
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+    <style>
+
+        html{
+
+            scroll-behavior:smooth;
+
+        }
+
+        body{
+
+            font-family:Arial, sans-serif;
+            background:#020617;
+
+        }
+
+        .glass{
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,.12);
+
+        }
+
+        .btn-primary{
+
+            background:linear-gradient(90deg,#6366F1,#8B5CF6);
+            transition:.3s;
+
+        }
+
+        .btn-primary:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:0 15px 30px rgba(99,102,241,.35);
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-slate-950 text-white">
+
+<!-- ===================================
+            Navigation
+=================================== -->
+
+<nav class="fixed top-0 left-0 w-full z-50 glass">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <!-- Logo -->
+
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+
+                B
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold">
+
+                    Bethel Studio AI
+
+                </h1>
+
+                <p class="text-sm text-gray-400">
+
+                    Intelligent AI Workspace
+
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- User Badge -->
+
+        <div class="glass px-5 py-2 rounded-xl">
+
+            👋 Welcome
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===================================
+        WELCOME PAGE STARTS HERE
+=================================== -->
+<!-- ===================================
+        WELCOME HERO SECTION
+=================================== -->
+
+<section class="min-h-screen flex items-center pt-28 pb-16">
+
+    <div class="max-w-7xl mx-auto px-6 w-full">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Left Side -->
+
+            <div>
+
+                <span class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm">
+
+                    🎉 Welcome to Bethel Studio AI
+
+                </span>
+
+                <h1 class="text-5xl lg:text-6xl font-bold leading-tight mt-8">
+
+                    Your AI Workspace
+
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
+
+                        Is Ready!
+
+                    </span>
+
+                </h1>
+
+                <p class="text-gray-300 text-lg leading-8 mt-8">
+
+                    Congratulations! Your account has been successfully created.
+
+                    You're just one step away from unlocking a personalized AI experience built around your goals.
+
+                </p>
+
+                <!-- Progress -->
+
+                <div class="glass rounded-2xl p-6 mt-10">
+
+                    <h3 class="text-xl font-semibold mb-4">
+
+                        Setup Progress
+
+                    </h3>
+
+                    <div class="w-full bg-slate-700 rounded-full h-3">
+
+                        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-3 rounded-full w-3/4"></div>
+
+                    </div>
+
+                    <p class="text-gray-400 mt-3">
+
+                        75% Complete • One more step to go
+
+                    </p>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="flex flex-wrap gap-4 mt-10">
+
+                    <a href="onboarding.html"
+                       class="btn-primary px-8 py-4 rounded-xl font-semibold">
+
+                        🚀 Continue Setup
+
+                    </a>
+
+                    <a href="index.html"
+                       class="glass px-8 py-4 rounded-xl hover:border-indigo-500 transition">
+
+                        ← Back to Home
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+
+            <div>
+
+                <div class="glass rounded-3xl p-8">
+
+                    <h2 class="text-2xl font-bold mb-6">
+
+                        What's Next?
+
+                    </h2>
+
+                    <div class="space-y-5">
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center">
+
+                                👤
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+
+                                    Complete Your Profile
+
+                                </h3>
+
+                                <p class="text-gray-400">
+
+                                    Tell us a little about yourself.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="w-12 h-12 rounded-full bg-purple-600 flex items-center justify-center">
+
+                                🧠
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+
+                                    Personalize Your AI
+
+                                </h3>
+
+                                <p class="text-gray-400">
+
+                                    Choose your interests and goals.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center">
+
+                                💬
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="font-semibold">
+
+                                    Start Chatting
+
+                                </h3>
+
+                                <p class="text-gray-400">
+
+                                    Your AI workspace will be ready to help you.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Success Card -->
+
+                    <div class="mt-8 p-5 rounded-2xl bg-green-500/10 border border-green-500/30">
+
+                        <h3 class="text-green-400 font-semibold">
+
+                            ✅ Account Successfully Created
+                        </h3>
+
+                        <p class="text-gray-400 mt-2">
+
+                            Everything is set up. Complete one final step to unlock your personalized Bethel Studio AI experience.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

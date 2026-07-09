@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: "#6366F1",
+
+                        secondary: "#8B5CF6"
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+    <style>
+
+        html{
+
+            scroll-behavior:smooth;
+
+        }
+
+        body{
+
+            font-family:Arial, sans-serif;
+
+            background:#020617;
+
+        }
+
+        .glass{
+
+            background:rgba(255,255,255,.08);
+
+            backdrop-filter:blur(15px);
+
+            border:1px solid rgba(255,255,255,.12);
+
+        }
+
+        .btn-primary{
+
+            background:linear-gradient(90deg,#6366F1,#8B5CF6);
+
+            transition:.3s;
+
+        }
+
+        .btn-primary:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:0 15px 30px rgba(99,102,241,.35);
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-slate-950 text-white">
+
+<!-- ===========================
+        Navigation
+=========================== -->
+
+<nav class="fixed top-0 left-0 w-full z-50 glass">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <!-- Logo -->
+
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+
+                B
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold">
+
+                    Bethel Studio AI
+
+                </h1>
+
+                <p class="text-sm text-gray-400">
+
+                    Intelligent AI Workspace
+
+                </p>
+
+            </div>
+
+        </a>
+
+        <!-- Right Side -->
+
+        <div class="flex items-center gap-4">
+
+            <button id="themeToggle"
+                class="glass px-4 py-2 rounded-lg hover:scale-105 transition">
+
+                🌙
+
+            </button>
+
+            <a href="signup.html"
+               class="px-5 py-2 rounded-xl border border-slate-700 hover:border-indigo-500 transition">
+
+                Create Account
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===========================
+      LOGIN PAGE STARTS BELOW
+=========================== -->
+
+<section class="min-h-screen flex items-center pt-28 pb-16">
+
+    <div class="max-w-7xl mx-auto px-6 w-full">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Left Welcome Panel Starts Here -->
+
+            <!-- ==========================
+        LEFT WELCOME PANEL
+========================== -->
+
+<div>
+
+    <!-- Welcome Badge -->
+
+    <span class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm">
+
+        👋 Welcome Back
+
+    </span>
+
+    <!-- Heading -->
+
+    <h1 class="text-5xl font-bold leading-tight mt-8">
+
+        Continue Your
+
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
+
+            AI Journey
+
+        </span>
+
+    </h1>
+
+    <!-- Description -->
+
+    <p class="text-gray-300 text-lg leading-8 mt-8">
+
+        Sign in to access your personalized AI workspace,
+        continue previous conversations, manage your projects,
+        and discover new ways to learn, create, and grow.
+
+    </p>
+
+    <!-- Benefits -->
+
+    <div class="grid grid-cols-2 gap-4 mt-10">
+
+        <div class="glass rounded-xl p-4">
+
+            💬 <strong>Saved Chats</strong>
+
+            <p class="text-sm text-gray-400 mt-2">
+
+                Continue your previous AI conversations.
+
+            </p>
+
+        </div>
+
+        <div class="glass rounded-xl p-4">
+
+            📁 <strong>Projects</strong>
+
+            <p class="text-sm text-gray-400 mt-2">
+
+                Access all your saved work in one place.
+
+            </p>
+
+        </div>
+
+        <div class="glass rounded-xl p-4">
+
+            📊 <strong>Dashboard</strong>
+
+            <p class="text-sm text-gray-400 mt-2">
+
+                Pick up exactly where you left off.
+
+            </p>
+
+        </div>
+
+        <div class="glass rounded-xl p-4">
+
+            ⚡ <strong>Fast & Smart</strong>
+
+            <p class="text-sm text-gray-400 mt-2">
+
+                One AI workspace for everything you do.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Security Card -->
+
+    <div class="glass rounded-2xl p-6 mt-10 border border-green-500/30">
+
+        <h3 class="text-xl font-semibold flex items-center gap-2">
+
+            🔒 Safe & Secure
+
+        </h3>
+
+        <p class="text-gray-400 mt-3 leading-7">
+
+            Your conversations, projects, and personal information
+            are protected with secure authentication.
+
+        </p>
+
+    </div>
+
+    <!-- AI Preview -->
+
+    <div class="glass rounded-2xl p-6 mt-8">
+
+        <div class="flex justify-between items-center mb-4">
+
+            <h3 class="font-semibold">
+
+                Resume Your Work
+
+            </h3>
+
+            <span class="text-green-400">
+
+                ● Ready
+
+            </span>
+
+        </div>
+
+        <div class="space-y-4">
+
+            <div class="bg-slate-800 rounded-xl p-4">
+
+                👤 Continue my JavaScript project.
+
+            </div>
+
+            <div class="bg-indigo-500/20 border border-indigo-500 rounded-xl p-4">
+
+                🤖 Welcome back! Your previous project has been saved.
+                Let's continue from where you stopped.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- Right Login Form Starts Here -->
+
+            <!-- ==========================
+        RIGHT LOGIN FORM
+========================== -->
+
+<div class="glass rounded-3xl p-8 lg:p-10">
+
+    <h2 class="text-3xl font-bold">
+
+        Sign In
+
+    </h2>
+
+    <p class="text-gray-400 mt-3">
+
+        Welcome back! Sign in to continue to your AI workspace.
+
+    </p>
+
+    <!-- Login Form -->
+
+    <form id="loginForm" class="mt-8 space-y-6">
+
+        <!-- Email -->
+
+        <div>
+
+            <label class="block mb-2 font-medium">
+
+                Email Address
+
+            </label>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter your email"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none"
+                required>
+
+        </div>
+
+        <!-- Password -->
+
+        <div>
+
+            <label class="block mb-2 font-medium">
+
+                Password
+
+            </label>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none"
+                required>
+
+        </div>
+
+        <!-- Show Password -->
+
+        <div class="flex items-center gap-2">
+
+            <input
+                id="showPassword"
+                type="checkbox">
+
+            <label for="showPassword" class="text-gray-400">
+
+                Show Password
+
+            </label>
+
+        </div>
+
+        <!-- Remember Me + Forgot Password -->
+
+        <div class="flex items-center justify-between">
+
+            <label class="flex items-center gap-2 text-gray-400">
+
+                <input type="checkbox">
+
+                Remember Me
+
+            </label>
+
+            <a href="#"
+               class="text-indigo-400 hover:underline">
+
+                Forgot Password?
+
+            </a>
+
+        </div>
+
+        <!-- Login Button -->
+
+        <button
+            type="submit"
+            class="btn-primary w-full py-4 rounded-xl text-lg font-semibold">
+
+            🚀 Sign In
+
+        </button>
+
+    </form>
+
+    <!-- Divider -->
+
+    <div class="flex items-center my-8">
+
+        <div class="flex-1 border-t border-slate-700"></div>
+
+        <span class="px-4 text-gray-400">
+
+            OR
+
+        </span>
+
+        <div class="flex-1 border-t border-slate-700"></div>
+
+    </div>
+
+    <!-- Google -->
+
+    <button
+        class="w-full py-4 rounded-xl border border-slate-700 hover:border-indigo-500 transition">
+
+        🔵 Continue with Google
+        <span class="text-sm text-gray-400">(Coming Soon)</span>
+
+    </button>
+
+    <!-- Create Account -->
+
+    <p class="text-center text-gray-400 mt-8">
+
+        Don't have an account?
+
+        <a href="signup.html"
+           class="text-indigo-400 hover:underline">
+
+            Create One
+
+        </a>
+
+    </p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// ==============================
+// Get HTML Elements
+// ==============================
+
+const loginForm = document.getElementById("loginForm");
+
+const email = document.getElementById("email");
+
+const password = document.getElementById("password");
+
+const showPassword = document.getElementById("showPassword");
+
+const loginButton = loginForm.querySelector("button[type='submit']");
+
+// ==============================
+// Show / Hide Password
+// ==============================
+
+showPassword.addEventListener("change", function(){
+
+    if(this.checked){
+
+        password.type = "text";
+
+    }else{
+
+        password.type = "password";
+
+    }
+
+});
+
+// ==============================
+// Login Validation
+// ==============================
+
+loginForm.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    // Check Email
+
+    if(email.value.trim() === ""){
+
+        alert("Please enter your email address.");
+
+        email.focus();
+
+        return;
+
+    }
+
+    // Check Password
+
+    if(password.value.trim() === ""){
+
+        alert("Please enter your password.");
+
+        password.focus();
+
+        return;
+
+    }
+
+    if(password.value.length < 8){
+
+        alert("Password must be at least 8 characters.");
+
+        password.focus();
+
+        return;
+
+    }
+
+    // Loading State
+
+    loginButton.disabled = true;
+
+    loginButton.innerHTML = "⏳ Signing In...";
+
+    // Simulate Login
+
+    setTimeout(function(){
+
+        alert("🎉 Login Successful!\n\nWelcome back to Bethel Studio AI.");
+
+        window.location.href = "welcome.html";
+
+    }, 1500);
+
+});
+
+</script>
+

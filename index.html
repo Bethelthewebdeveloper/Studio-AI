@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===============================
+         Basic Meta Tags
+    ================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bethel Studio AI | Your Intelligent AI Workspace</title>
+
+    <meta name="description"
+        content="Bethel Studio AI helps you study, build businesses, create content, write documents, solve coding problems and more using one intelligent AI workspace.">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366F1",
+                        secondary: "#8B5CF6"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            transition:0.3s;
+        }
+
+        .btn-primary{
+            background:linear-gradient(to right,#6366F1,#8B5CF6);
+        }
+
+        .glass{
+            backdrop-filter:blur(16px);
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.12);
+        }
+
+        /* ==========================================
+   Scroll Animation
+========================================== */
+
+.fade-up{
+    opacity:0;
+    transform:translateY(60px);
+    transition:all .8s ease;
+}
+
+.fade-up.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Floating Animation */
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+.floating{
+
+    animation:floating 4s ease-in-out infinite;
+
+}
+    </style>
+</head>
+
+<body class="bg-slate-900 text-white">
+
+<!-- ===============================
+     Navigation Bar
+================================ -->
+
+<header class="fixed top-0 left-0 w-full z-50 glass">
+
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center font-bold text-xl">
+                B
+            </div>
+
+            <div>
+                <h1 class="font-bold text-xl">
+                    Bethel Studio AI
+                </h1>
+
+                <p class="text-xs text-gray-300">
+                    AI Workspace
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Desktop Menu -->
+        <ul class="hidden lg:flex gap-8">
+
+            <li><a href="#features" class="hover:text-primary">Features</a></li>
+
+            <li><a href="#assistants" class="hover:text-primary">AI Modes</a></li>
+
+            <li><a href="#pricing" class="hover:text-primary">Pricing</a></li>
+
+            <li><a href="#about" class="hover:text-primary">About</a></li>
+
+        </ul>
+
+        <!-- Right Side -->
+        <div class="hidden lg:flex items-center gap-4">
+
+            <!-- Theme Button -->
+            <button id="themeBtn"
+                class="w-10 h-10 rounded-full border border-gray-600">
+
+                🌙
+
+            </button>
+
+            <a href="login.html"
+                class="border border-gray-600 px-5 py-2 rounded-xl hover:border-primary">
+
+                Sign In
+
+            </a>
+
+            <a href="signup.html"
+                class="btn-primary px-6 py-2 rounded-xl">
+
+                Get Started
+
+            </a>
+
+        </div>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn"
+            class="lg:hidden text-3xl">
+
+            ☰
+
+        </button>
+
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+        class="hidden lg:hidden px-6 pb-5">
+
+        <ul class="space-y-4">
+
+            <li><a href="#features">Features</a></li>
+
+            <li><a href="#assistants">AI Modes</a></li>
+
+            <li><a href="#pricing">Pricing</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li>
+                <a href="login.html"
+                    class="block text-center border border-gray-600 rounded-xl py-2">
+
+                    Sign In
+
+                </a>
+            </li>
+
+            <li>
+                <a href="signup.html"
+                    class="block text-center btn-primary rounded-xl py-2">
+
+                    Get Started
+
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+<!-- ======================================================
+                    HERO SECTION
+======================================================= -->
+
+<section id="home"
+    class="relative min-h-screen flex items-center overflow-hidden bg-slate-900">
+
+    <!-- Background Glow -->
+    <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-600 rounded-full blur-3xl opacity-20"></div>
+
+    <div class="absolute bottom-10 right-10 w-80 h-80 bg-purple-600 rounded-full blur-3xl opacity-20"></div>
+
+    <!-- Main Container -->
+    <div
+        class="max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20 grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- =====================
+             LEFT CONTENT
+        ====================== -->
+
+        <div>
+
+            <!-- Badge -->
+            <div
+                class="inline-flex items-center gap-2 glass px-5 py-2 rounded-full mb-8">
+
+                ✨
+
+                <span class="text-sm font-medium">
+
+                    One Conversation. Every Possibility.
+
+                </span>
+
+            </div>
+
+            <!-- Main Heading -->
+            <h1
+                class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight">
+
+                Meet the AI
+
+                <span
+                    class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+
+                    That Works
+
+                </span>
+
+                the Way You Think.
+
+            </h1>
+
+            <!-- Description -->
+
+            <p
+                class="mt-8 text-lg text-gray-300 leading-8">
+
+                Study smarter, build businesses,
+                create content, write documents,
+                solve coding problems and organize
+                your work—
+
+                <span class="text-white font-semibold">
+
+                    all through one intelligent AI workspace.
+
+                </span>
+
+            </p>
+
+            <!-- Buttons -->
+
+            <div class="mt-10 flex flex-wrap gap-5">
+
+                <a href="signup.html"
+                    class="btn-primary px-8 py-4 rounded-xl font-semibold">
+
+                    🚀 Get Started Free
+
+                </a>
+
+                <button
+                    class="border border-gray-600 px-8 py-4 rounded-xl hover:border-primary transition">
+
+                    ▶ Watch Live Demo
+
+                </button>
+
+            </div>
+
+            <!-- Trust -->
+
+            <div
+                class="mt-10 flex flex-wrap gap-6 text-sm text-gray-300">
+
+                <span>✔ No Credit Card Required</span>
+
+                <span>✔ Secure Workspace</span>
+
+                <span>✔ Fast AI Responses</span>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE WILL BE NEXT -->
+
+
+        <!-- =====================
+     RIGHT CONTENT
+===================== -->
+
+<div class="relative flex justify-center">
+
+    <!-- Floating Glow -->
+    <div class="absolute w-96 h-96 bg-indigo-500 opacity-20 blur-3xl rounded-full"></div>
+
+    <!-- AI Chat Card -->
+    <div class="relative glass rounded-3xl p-6 w-full max-w-md shadow-2xl floating">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-gray-700 pb-4">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-xl font-bold">
+
+                    B
+
+                </div>
+
+                <div>
+
+                    <h3 class="font-semibold text-lg">
+                        Bethel Studio AI
+                    </h3>
+
+                    <p class="text-sm text-green-400">
+                        ● Online
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="bg-indigo-600 px-3 py-1 rounded-full text-xs">
+
+                💼 Business Assistant
+
+            </span>
+
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="mt-6 space-y-5">
+
+            <!-- User Message -->
+            <div class="flex justify-end">
+
+                <div class="bg-indigo-600 rounded-2xl rounded-br-md px-4 py-3 max-w-xs">
+
+                    Create a business plan for my restaurant.
+
+                </div>
+
+            </div>
+
+            <!-- AI Message -->
+            <div class="flex justify-start">
+
+                <div class="bg-slate-800 rounded-2xl rounded-bl-md px-4 py-3 max-w-xs">
+
+                    Absolutely! I'll help you build a professional business plan step by step, including your target market, pricing, and financial projections.
+
+                </div>
+
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="flex items-center gap-2 text-gray-400 text-sm">
+
+                <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
+                <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
+                <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
+
+                <span class="ml-2">
+                    Bethel Studio AI is typing...
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Input Box -->
+        <div class="mt-6">
+
+            <div class="flex items-center bg-slate-800 rounded-xl px-4 py-3">
+
+                <input
+                    type="text"
+                    placeholder="Message Bethel Studio AI..."
+                    class="bg-transparent outline-none flex-1 text-white placeholder-gray-400"
+                    disabled>
+
+                <button class="text-xl">
+
+                    ➤
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+        
+    
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+                PLATFORM HIGHLIGHTS
+======================================================= -->
+
+<section class="py-20 bg-slate-950" id="assistants">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Section Title -->
+
+        <div class="text-center mb-16">
+
+            <h2 class="text-4xl font-bold">
+
+                Everything You Need In One AI Workspace
+
+            </h2>
+
+            <p class="text-gray-400 mt-4">
+
+                Powerful tools designed to help you learn, build,
+                create and grow—all from one conversation.
+
+            </p>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Card 1 -->
+
+            <div class="glass rounded-2xl p-8 text-center">
+
+                <div class="text-5xl mb-4">
+                    🤖
+                </div>
+
+                <h3 class="text-3xl font-bold">
+                    8+
+                </h3>
+
+                <p class="text-gray-300 mt-2">
+                    AI Assistants
+                </p>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="glass rounded-2xl p-8 text-center">
+
+                <div class="text-5xl mb-4">
+                    💬
+                </div>
+
+                <h3 class="text-3xl font-bold">
+                    One
+                </h3>
+
+                <p class="text-gray-300 mt-2">
+                    Intelligent Conversation
+                </p>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="glass rounded-2xl p-8 text-center">
+
+                <div class="text-5xl mb-4">
+                    ⚡
+                </div>
+
+                <h3 class="text-3xl font-bold">
+                    Fast
+                </h3>
+
+                <p class="text-gray-300 mt-2">
+                    AI Responses
+                </p>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="glass rounded-2xl p-8 text-center">
+
+                <div class="text-5xl mb-4">
+                    🔒
+                </div>
+
+                <h3 class="text-3xl font-bold">
+                    Private
+                </h3>
+
+                <p class="text-gray-300 mt-2">
+                    Secure Workspace
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+        INTERACTIVE AI FEATURES
+====================================================== -->
+
+<section id="features" class="py-24 bg-slate-900">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center max-w-3xl mx-auto mb-16">
+
+            <span class="glass inline-block px-5 py-2 rounded-full text-sm font-medium">
+                🚀 AI Capabilities
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+                Experience What Bethel Studio AI Can Do
+            </h2>
+
+            <p class="text-gray-400 mt-5 text-lg">
+                Hover on desktop or tap on mobile to preview how each AI assistant works.
+            </p>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+            <!-- Study Assistant -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-indigo-500/20 cursor-pointer">
+
+                <div class="text-5xl">🎓</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Study Assistant
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Personalized tutoring, quizzes and revision plans.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Help me pass my Pharmacy exam.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll generate a 30-day study timetable, flashcards,
+                            quizzes and revision reminders.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Business Assistant -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-emerald-500/20 cursor-pointer">
+
+                <div class="text-5xl">💼</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Business Assistant
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Build startups, business plans and marketing strategies.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Create a restaurant business plan.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll generate your executive summary, marketing
+                            strategy, pricing model and financial projections.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Brand Studio -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-pink-500/20 cursor-pointer">
+
+                <div class="text-5xl">🎨</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Brand Studio
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Design your brand identity with AI.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Build a logo and brand colors.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll create logo ideas, typography,
+                            color palettes and complete branding guidelines.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Content Studio -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-orange-500/20 cursor-pointer">
+
+                <div class="text-5xl">✍️</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Content Studio
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Create blogs, social posts and marketing copy.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Write Instagram captions.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll generate engaging captions,
+                            hashtags and call-to-actions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Coding Assistant -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-cyan-500/20 cursor-pointer">
+
+                <div class="text-5xl">💻</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Coding Assistant
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Build, debug and explain code instantly.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Fix my JavaScript errors.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll detect bugs, optimize performance
+                            and explain every solution.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Document Writer -->
+
+            <div tabindex="0"
+                class="group glass rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-violet-500/20 cursor-pointer">
+
+                <div class="text-5xl">📄</div>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Document Writer
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+                    Generate reports, proposals and professional documents.
+                </p>
+
+                <div
+                    class="overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-96 group-hover:opacity-100 group-focus-within:max-h-96 group-focus-within:opacity-100">
+
+                    <div class="mt-6 bg-slate-800 rounded-2xl p-5">
+
+                        <p class="text-indigo-400 text-xs font-semibold">
+                            🤖 Bethel Studio AI
+                        </p>
+
+                        <p class="mt-3 text-sm">
+                            👤 Draft a project proposal.
+                        </p>
+
+                        <p class="mt-3 text-green-400 text-sm">
+                            I'll prepare a professional proposal with objectives,
+                            timelines, budgets and deliverables.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Button -->
+
+        <div class="text-center mt-16">
+
+            <a href="#assistants"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 transition font-semibold shadow-lg shadow-indigo-600/30">
+
+                Explore All AI Assistants
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+                LIVE AI DEMO SECTION
+======================================================= -->
+
+<section id="demo" class="py-24 bg-slate-950">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto">
+
+            <span class="glass px-5 py-2 rounded-full text-sm">
+                🤖 Live AI Experience
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+                Experience Bethel Studio AI
+            </h2>
+
+            <p class="text-gray-400 mt-5">
+                See how Bethel Studio AI understands your request and
+                automatically chooses the best AI mode to help you.
+            </p>
+
+        </div>
+
+        <!-- Demo Card -->
+        <div class="glass rounded-3xl mt-16 max-w-4xl mx-auto p-8">
+
+            <!-- Current Mode -->
+            <div class="flex justify-between items-center border-b border-gray-700 pb-4">
+
+                <h3 class="text-xl font-semibold">
+                    Bethel Studio AI
+                </h3>
+
+                <span class="bg-indigo-600 px-4 py-2 rounded-full text-sm">
+                    🧠 Current Mode: Study Assistant
+                </span>
+
+            </div>
+
+            <!-- User Prompt -->
+            <div class="mt-8">
+
+                <label class="text-gray-300 text-sm">
+                    Example Prompt
+                </label>
+
+                <div class="mt-2 bg-slate-800 rounded-xl p-4">
+
+                    Help me prepare for my Pharmacy exam.
+
+                </div>
+
+            </div>
+
+            <!-- AI Response -->
+            <div class="mt-8">
+
+                <label class="text-gray-300 text-sm">
+                    Bethel Studio AI
+                </label>
+
+                <div class="mt-2 bg-slate-800 rounded-xl p-5">
+
+                    <p class="text-green-400 mb-3">
+                        ✓ Request understood.
+                    </p>
+
+                    <p class="text-white">
+                        I've detected that you need help studying.
+                        I'll switch to <strong>Study Assistant</strong>
+                        and create a personalized 30-day study plan,
+                        daily revision timetable, quizzes, and practice
+                        questions to help you prepare confidently.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Try Another Example -->
+            <div class="grid md:grid-cols-3 gap-4 mt-10">
+
+                <button class="glass rounded-xl py-3 px-4 hover:border-indigo-500 border border-transparent transition">
+                    💼 Business Idea
+                </button>
+
+                <button class="glass rounded-xl py-3 px-4 hover:border-indigo-500 border border-transparent transition">
+                    💻 Coding Help
+                </button>
+
+                <button class="glass rounded-xl py-3 px-4 hover:border-indigo-500 border border-transparent transition">
+                    ✍️ Content Creation
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+            WHY CHOOSE BETHEL STUDIO AI
+======================================================= -->
+
+<section id="why-us" class="py-24 bg-slate-900">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto">
+
+            <span class="glass px-5 py-2 rounded-full text-sm">
+                ⭐ Why Choose Bethel Studio AI?
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+
+                One AI.
+                Endless Possibilities.
+
+            </h2>
+
+            <p class="text-gray-400 mt-6 text-lg">
+
+                Bethel Studio AI is designed to be your intelligent AI workspace.
+                Instead of switching between different tools, you can learn,
+                create, build, and solve problems—all in one conversation.
+
+            </p>
+
+        </div>
+
+        <!-- Benefits Grid -->
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-16">
+
+            <!-- Card 1 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">🧠</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Smart AI Mode Detection
+                </h3>
+
+                <p class="text-gray-400">
+                    Simply ask your question. Bethel Studio AI automatically
+                    understands your goal and activates the most suitable AI mode.
+                </p>
+
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">💬</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    One Continuous Conversation
+                </h3>
+
+                <p class="text-gray-400">
+                    Stay in one chat while the AI adapts as your needs change,
+                    making every conversation natural and seamless.
+                </p>
+
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">⚡</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Fast & Responsive
+                </h3>
+
+                <p class="text-gray-400">
+                    Get answers quickly with a clean interface designed to keep
+                    you focused and productive.
+                </p>
+
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">📂</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Organize Your Work
+                </h3>
+
+                <p class="text-gray-400">
+                    Save chats, manage projects, and keep your ideas organized
+                    in one place.
+                </p>
+
+            </div>
+
+            <!-- Card 5 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">🔒</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Secure Workspace
+                </h3>
+
+                <p class="text-gray-400">
+                    Your account, conversations, and projects are protected,
+                    giving you a safe place to work with AI.
+                </p>
+
+            </div>
+
+            <!-- Card 6 -->
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition duration-300">
+
+                <div class="text-5xl mb-5">🚀</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Built to Grow
+                </h3>
+
+                <p class="text-gray-400">
+                    Bethel Studio AI is designed to expand with new features,
+                    helping you do even more over time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ==========================================
+     FULL-WIDTH CALL TO ACTION
+=========================================== -->
+
+<div class="relative mt-20">
+
+    <!-- Animated Background Glow -->
+    <div
+        class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 opacity-20 blur-3xl rounded-3xl animate-pulse">
+    </div>
+
+    <div class="relative mt-20 fade-up">
+
+    <!-- Glow -->
+    <div
+        class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 opacity-20 blur-3xl rounded-3xl animate-pulse">
+    </div>
+
+    <!-- <div
+        class="relative glass rounded-3xl p-10 lg:p-16 text-center border border-indigo-500/30 floating">
+
+        Your existing content stays here -->
+
+    <!-- </div>
+
+</div> -->
+
+    <!-- Main Card -->
+    <div
+        class="relative glass rounded-3xl p-10 lg:p-16 text-center border border-indigo-500/30 overflow-hidden">
+
+        <!-- Small Badge -->
+        <span
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">
+
+            🚀 Build Faster. Learn Smarter. Create More.
+
+        </span>
+
+        <!-- Heading -->
+        <h3 class="text-4xl md:text-5xl font-bold mt-8 leading-tight">
+
+            Your ideas deserve
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
+
+                more than a chatbot.
+
+            </span>
+
+        </h3>
+
+        <!-- Description -->
+        <p class="text-gray-300 text-lg mt-8 max-w-3xl mx-auto leading-8">
+
+            Bethel Studio AI is your intelligent AI workspace.
+            Learn, create, write, code, build businesses,
+            organize projects, and achieve more—
+            all from one powerful conversation.
+
+        </p>
+
+        <!-- Buttons -->
+        <div
+            class="flex flex-wrap justify-center gap-5 mt-10">
+
+            <a href="signup.html"
+                class="btn-primary px-8 py-4 rounded-xl font-semibold hover:scale-105 transition">
+
+                🚀 Get Started Free
+
+            </a>
+
+            <a href="#pricing"
+                class="px-8 py-4 rounded-xl border border-gray-600 hover:border-indigo-500 transition">
+
+                View Pricing
+
+            </a>
+
+        </div>
+
+        <!-- Trust Indicators -->
+        <div
+            class="flex flex-wrap justify-center gap-6 mt-10 text-sm text-gray-400">
+
+            <span>✔ No Credit Card Required</span>
+
+            <span>✔ Secure Workspace</span>
+
+            <span>✔ Fast Setup</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================================
+                    PRICING SECTION
+======================================================= -->
+
+<section id="pricing" class="py-24 bg-slate-950 fade-up">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center max-w-3xl mx-auto">
+
+            <span class="glass px-5 py-2 rounded-full text-sm">
+                💰 Pricing
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+
+                Choose the Plan That Fits You
+
+            </h2>
+
+            <p class="text-gray-400 mt-6 text-lg">
+
+                Start for free and upgrade whenever you need
+                more powerful AI tools and higher limits.
+
+            </p>
+
+        </div>
+
+        <!-- Pricing Cards -->
+
+        <div class="grid gap-8 lg:grid-cols-3 mt-16">
+
+            <!-- FREE PLAN -->
+
+            <div class="glass rounded-3xl p-8 border border-gray-700">
+
+                <h3 class="text-2xl font-bold">
+                    Free
+                </h3>
+
+                <p class="text-gray-400 mt-2">
+                    Perfect for getting started.
+                </p>
+
+                <div class="mt-8">
+
+                    <span class="text-5xl font-bold">
+                        ₦0
+                    </span>
+
+                    <span class="text-gray-400">
+                        /Forever
+                    </span>
+
+                </div>
+
+                <ul class="mt-8 space-y-4 text-gray-300">
+
+                    <li>✅ AI Chat</li>
+                    <li>✅ Study Assistant</li>
+                    <li>✅ Business Assistant</li>
+                    <li>✅ Coding Assistant</li>
+                    <li>✅ Limited Daily Messages</li>
+
+                </ul>
+
+                <a href="signup.html"
+                    class="block text-center mt-10 py-4 rounded-xl border border-gray-600 hover:border-indigo-500 transition">
+
+                    Get Started Free
+
+                </a>
+
+            </div>
+
+            <!-- PRO PLAN -->
+
+            <div class="glass rounded-3xl p-8 border-2 border-indigo-500 relative scale-105">
+
+                <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-600 px-4 py-2 rounded-full text-sm">
+
+                    ⭐ Most Popular
+
+                </span>
+
+                <h3 class="text-2xl font-bold">
+                    Pro
+                </h3>
+
+                <p class="text-gray-400 mt-2">
+                    For creators and professionals.
+                </p>
+
+                <div class="mt-8">
+
+                    <span class="text-5xl font-bold">
+                        Coming Soon
+                    </span>
+
+                </div>
+
+                <ul class="mt-8 space-y-4 text-gray-300">
+
+                    <li>✅ Unlimited AI Chat</li>
+                    <li>✅ All AI Assistants</li>
+                    <li>✅ Chat History</li>
+                    <li>✅ Projects</li>
+                    <li>✅ Faster Responses</li>
+
+                </ul>
+
+                <button
+                    class="w-full mt-10 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 transition">
+
+                    Notify Me
+
+                </button>
+
+            </div>
+
+            <!-- BUSINESS PLAN -->
+
+            <div class="glass rounded-3xl p-8 border border-gray-700">
+
+                <h3 class="text-2xl font-bold">
+                    Business
+                </h3>
+
+                <p class="text-gray-400 mt-2">
+                    Built for growing teams.
+                </p>
+
+                <div class="mt-8">
+
+                    <span class="text-5xl font-bold">
+                        Coming Soon
+                    </span>
+
+                </div>
+
+                <ul class="mt-8 space-y-4 text-gray-300">
+
+                    <li>✅ Team Workspace</li>
+                    <li>✅ Shared Projects</li>
+                    <li>✅ Admin Controls</li>
+                    <li>✅ AI Collaboration</li>
+                    <li>✅ Priority Support</li>
+
+                </ul>
+
+                <button
+                    class="w-full mt-10 py-4 rounded-xl border border-gray-600 hover:border-indigo-500 transition">
+
+                    Join Waitlist
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================================
+                    PRODUCT ROADMAP
+======================================================= -->
+
+<section id="roadmap" class="py-24 bg-slate-900 fade-up">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+
+  <!-- ======================================================
+                ALWAYS IMPROVING
+======================================================= -->
+
+<section id="future" class="py-24 bg-slate-900 fade-up">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center max-w-3xl mx-auto">
+
+            <span class="glass px-5 py-2 rounded-full text-sm">
+
+                🚀 Always Improving
+
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+
+                Bethel Studio AI
+                Never Stops Evolving
+
+            </h2>
+
+            <p class="text-gray-400 mt-6 text-lg">
+
+                We're committed to making Bethel Studio AI smarter,
+                faster, and more helpful with every update.
+                Our journey has only just begun.
+
+            </p>
+
+        </div>
+
+        <!-- Improvement Cards -->
+
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-16">
+
+            <!-- Card 1 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">⚡</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    Better Performance
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Every update is designed to make Bethel Studio AI
+                    faster, smoother, and more reliable.
+
+                </p>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">🧠</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    Smarter AI
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    We continuously improve the intelligence of
+                    Bethel Studio AI to deliver more accurate,
+                    relevant, and helpful responses.
+
+                </p>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">✨</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    Better Experience
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    We refine the design and user experience so
+                    every interaction feels simple, intuitive,
+                    and enjoyable.
+
+                </p>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">🔒</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    Stronger Security
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Protecting your account, conversations,
+                    and data remains one of our highest priorities.
+
+                </p>
+
+            </div>
+
+            <!-- Card 5 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">💡</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    New Capabilities
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    We're always working on new ways to help you
+                    learn, create, organize your work, and solve
+                    problems more effectively.
+
+                </p>
+
+            </div>
+
+            <!-- Card 6 -->
+
+            <div class="glass rounded-3xl p-8 hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-5">🤝</div>
+
+                <h3 class="text-2xl font-bold mb-4">
+
+                    Built With Your Feedback
+
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Your ideas and feedback help shape the future
+                    of Bethel Studio AI, guiding us toward features
+                    that truly matter.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Statement -->
+
+        <div class="mt-20">
+
+            <div class="glass rounded-3xl p-12 text-center">
+
+                <span class="text-5xl">🚀</span>
+
+                <h3 class="text-3xl md:text-4xl font-bold mt-6">
+
+                    The Best Is Yet To Come
+
+                </h3>
+
+                <p class="text-gray-300 text-lg mt-6 max-w-3xl mx-auto leading-8">
+
+                    Bethel Studio AI is built with a long-term vision.
+                    We're constantly improving the platform to help you
+                    achieve more while keeping future innovations under wraps.
+                    Join us today and grow with every update.
+
+                </p>
+
+                <a href="signup.html"
+                   class="inline-block mt-10 btn-primary px-8 py-4 rounded-xl font-semibold">
+
+                    🚀 Join the Journey
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+</section>
+
+            
+
+<!-- ======================================================
+                    FAQ SECTION
+======================================================= -->
+
+<section id="faq" class="py-24 bg-slate-950 fade-up">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-16">
+
+            <span class="glass px-5 py-2 rounded-full text-sm">
+
+                ❓ Frequently Asked Questions
+
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold mt-6">
+
+                Have Questions?
+
+            </h2>
+
+            <p class="text-gray-400 mt-6 text-lg">
+
+                Here are answers to some of the most common questions
+                about Bethel Studio AI.
+
+            </p>
+
+        </div>
+
+        <!-- FAQ Item 1 -->
+
+        <div class="faq-item glass rounded-2xl mb-5 overflow-hidden">
+
+            <button
+                class="faq-btn w-full flex justify-between items-center p-6 text-left">
+
+                <span class="font-semibold text-lg">
+
+                    What is Bethel Studio AI?
+
+                </span>
+
+                <span class="faq-icon text-2xl">
+
+                    +
+
+                </span>
+
+            </button>
+
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+
+                <div class="px-6 pb-6 text-gray-400">
+
+                    Bethel Studio AI is an intelligent AI workspace
+                    that helps you study, create content, build
+                    businesses, write documents, solve coding
+                    problems, and much more—all from one conversation.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ Item 2 -->
+
+        <div class="faq-item glass rounded-2xl mb-5 overflow-hidden">
+
+            <button class="faq-btn w-full flex justify-between items-center p-6 text-left">
+
+                <span class="font-semibold text-lg">
+
+                    Is Bethel Studio AI free?
+
+                </span>
+
+                <span class="faq-icon text-2xl">+</span>
+
+            </button>
+
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+
+                <div class="px-6 pb-6 text-gray-400">
+
+                    Yes. You can start with our Free plan.
+                    Additional premium plans may become available
+                    in the future with extra features and higher limits.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ Item 3 -->
+
+        <div class="faq-item glass rounded-2xl mb-5 overflow-hidden">
+
+            <button class="faq-btn w-full flex justify-between items-center p-6 text-left">
+
+                <span class="font-semibold text-lg">
+
+                    Do I need to choose an AI assistant?
+
+                </span>
+
+                <span class="faq-icon text-2xl">+</span>
+
+            </button>
+
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+
+                <div class="px-6 pb-6 text-gray-400">
+
+                    No. Bethel Studio AI automatically understands
+                    what you're trying to accomplish and adapts its
+                    assistance to your needs. You can also switch
+                    modes manually whenever you want.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ Item 4 -->
+
+        <div class="faq-item glass rounded-2xl mb-5 overflow-hidden">
+
+            <button class="faq-btn w-full flex justify-between items-center p-6 text-left">
+
+                <span class="font-semibold text-lg">
+
+                    Can I use Bethel Studio AI on my phone?
+
+                </span>
+
+                <span class="faq-icon text-2xl">+</span>
+
+            </button>
+
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+
+                <div class="px-6 pb-6 text-gray-400">
+
+                    Yes. Bethel Studio AI is designed to work
+                    seamlessly on desktops, laptops, tablets,
+                    and smartphones.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FAQ Item 5 -->
+
+        <div class="faq-item glass rounded-2xl overflow-hidden">
+
+            <button class="faq-btn w-full flex justify-between items-center p-6 text-left">
+
+                <span class="font-semibold text-lg">
+
+                    Is my information secure?
+
+                </span>
+
+                <span class="faq-icon text-2xl">+</span>
+
+            </button>
+
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+
+                <div class="px-6 pb-6 text-gray-400">
+
+                    We are committed to protecting your account,
+                    conversations, and personal information with
+                    security best practices.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+                FINAL CALL TO ACTION
+======================================================= -->
+
+<section id="cta" class="relative py-28 overflow-hidden fade-up">
+
+    <!-- Background Glow -->
+
+    <div class="absolute inset-0 bg-gradient-to-r from-indigo-700/20 via-purple-700/20 to-blue-700/20 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6">
+
+        <div class="glass rounded-3xl border border-indigo-500/30 p-10 md:p-16 text-center">
+
+            <!-- Badge -->
+
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-indigo-500/20 text-indigo-300 text-sm">
+
+                🚀 Start Your AI Journey Today
+
+            </span>
+
+            <!-- Heading -->
+
+            <h2 class="text-4xl md:text-6xl font-bold mt-8 leading-tight">
+
+                Build.
+                Learn.
+                Create.
+
+                <br>
+
+                All In One AI Workspace.
+
+            </h2>
+
+            <!-- Description -->
+
+            <p class="text-gray-300 text-lg md:text-xl mt-8 max-w-3xl mx-auto leading-8">
+
+                Whether you're studying for exams, building a business,
+                writing content, coding your next project, or organizing
+                your ideas, Bethel Studio AI is ready to help.
+
+            </p>
+
+            <!-- Buttons -->
+
+            <div class="flex flex-wrap justify-center gap-5 mt-12">
+
+                <a href="signup.html"
+                   class="btn-primary px-8 py-4 rounded-xl font-semibold hover:scale-105 transition">
+
+                    🚀 Get Started Free
+
+                </a>
+
+                <a href="login.html"
+                   class="px-8 py-4 rounded-xl border border-gray-600 hover:border-indigo-500 transition">
+
+                    🔑 Sign In
+
+                </a>
+
+            </div>
+
+            <!-- Trust Indicators -->
+
+            <div class="flex flex-wrap justify-center gap-6 mt-12 text-sm text-gray-400">
+
+                <span>✅ Free to Start</span>
+
+                <span>✅ Mobile Friendly</span>
+
+                <span>✅ Secure Workspace</span>
+
+                <span>✅ Continuously Improving</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+                        FOOTER
+======================================================= -->
+
+<footer class="bg-slate-950 border-t border-slate-800">
+
+    <div class="max-w-7xl mx-auto px-6 py-16">
+
+        <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Brand -->
+
+            <div>
+
+                <h2 class="text-2xl font-bold">
+
+                    Bethel Studio AI
+
+                </h2>
+
+                <p class="text-gray-400 mt-5 leading-8">
+
+                    An intelligent AI workspace designed to help you
+                    learn, create, solve problems, build businesses,
+                    write documents, and achieve more through one
+                    powerful conversation.
+
+                </p>
+
+            </div>
+
+            <!-- Product -->
+
+            <div>
+
+                <h3 class="text-xl font-semibold mb-5">
+
+                    Product
+
+                </h3>
+
+                <ul class="space-y-3 text-gray-400">
+
+                    <li>
+                        <a href="#features" class="hover:text-white transition">
+                            Features
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#pricing" class="hover:text-white transition">
+                            Pricing
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#faq" class="hover:text-white transition">
+                            FAQ
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="login.html" class="hover:text-white transition">
+                            Sign In
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Resources -->
+
+            <div>
+
+                <h3 class="text-xl font-semibold mb-5">
+
+                    Resources
+
+                </h3>
+
+                <ul class="space-y-3 text-gray-400">
+
+                    <li>
+                        <a href="#" class="hover:text-white transition">
+                            Help Center
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="hover:text-white transition">
+                            Privacy Policy
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="hover:text-white transition">
+                            Terms of Service
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" class="hover:text-white transition">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Stay Connected -->
+
+            <div>
+
+                <h3 class="text-xl font-semibold mb-5">
+
+                    Stay Connected
+
+                </h3>
+
+                <p class="text-gray-400 mb-6">
+
+                    Follow our journey as we continue improving
+                    Bethel Studio AI.
+
+                </p>
+
+                <div class="flex gap-4">
+
+                    <a href="#" class="glass w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition">
+
+                        🌐
+
+                    </a>
+
+                    <a href="#" class="glass w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition">
+
+                        📘
+
+                    </a>
+
+                    <a href="#" class="glass w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition">
+
+                        📷
+
+                    </a>
+
+                    <a href="#" class="glass w-12 h-12 rounded-xl flex items-center justify-center hover:scale-110 transition">
+
+                        💼
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+
+        <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+
+            <p class="text-gray-500 text-center md:text-left">
+
+                © 2026 Bethel Studio AI. All rights reserved.
+
+            </p>
+
+            <div class="flex items-center gap-4 text-gray-500">
+
+                <!-- <span>Version 1.0.0</span>
+
+                <span>•</span> -->
+
+               <marquee behavior="scroll" direction="left" ><span>Built with ❤️ for creators, students, professionals, and businesses.</span>
+            </marquee> 
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- JavaScript -->
+<script>
+
+    
+// Scroll Animation
+
+const fadeElements = document.querySelectorAll(".fade-up");
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach((entry)=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:0.2
+});
+
+fadeElements.forEach((element)=>{
+
+    observer.observe(element);
+
+});
+
+
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+});
+
+// Theme Toggle
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("bg-white");
+    document.body.classList.toggle("text-slate-900");
+    document.body.classList.toggle("bg-slate-900");
+    document.body.classList.toggle("text-white");
+
+    if(themeBtn.innerHTML === "🌙"){
+        themeBtn.innerHTML = "☀️";
+    }else{
+        themeBtn.innerHTML = "🌙";
+    }
+
+});
+
+
+// FAQ Accordion
+
+const faqButtons = document.querySelectorAll(".faq-btn");
+
+faqButtons.forEach((button)=>{
+
+    button.addEventListener("click",()=>{
+
+        const item = button.parentElement;
+
+        const content = item.querySelector(".faq-content");
+
+        const icon = item.querySelector(".faq-icon");
+
+        if(content.style.maxHeight){
+
+            content.style.maxHeight = null;
+            icon.textContent = "+";
+
+        }else{
+
+            document.querySelectorAll(".faq-content").forEach((faq)=>{
+
+                faq.style.maxHeight = null;
+
+            });
+
+            document.querySelectorAll(".faq-icon").forEach((i)=>{
+
+                i.textContent = "+";
+
+            });
+
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.textContent = "−";
+
+        }
+
+    });
+
+});
+
+
+</script>
