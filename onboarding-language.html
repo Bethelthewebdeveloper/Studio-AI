@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Choose Language | Bethel Studio AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <!-- Card -->
+
+    <div class="bg-white w-11/12 max-w-2xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+
+        <p class="text-sm text-blue-600">
+            Step 7 of 8
+        </p>
+
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="bg-blue-600 h-2 rounded-full"
+                style="width:87.5%;">
+            </div>
+
+        </div>
+
+        <!-- Back -->
+
+        <a
+            href="onboarding-experience.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+
+            Choose Your Preferred Language
+
+        </h1>
+
+        <p class="text-gray-600 mt-2">
+
+            This helps Bethel Studio AI communicate with you.
+
+        </p>
+
+        <!-- Search -->
+
+        <input
+            type="text"
+            id="searchLanguage"
+            placeholder="Search language..."
+            class="w-full border rounded-xl px-4 py-3 mt-8 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+
+        <!-- Language List -->
+
+        <div
+            id="languageList"
+            class="space-y-3 mt-6 max-h-80 overflow-y-auto"
+        >
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇬🇧 English
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇫🇷 French
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇪🇸 Spanish
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇵🇹 Portuguese
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇸🇦 Arabic
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇨🇳 Chinese
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇯🇵 Japanese
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇰🇷 Korean
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇩🇪 German
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇮🇳 Hindi
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇳🇬 Hausa
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇳🇬 Igbo
+            </button>
+
+            <button class="language w-full border rounded-xl p-4 text-left">
+                🇳🇬 Yoruba
+            </button>
+
+        </div>
+
+        <!-- Continue -->
+
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700"
+        >
+
+            Continue
+
+        </button>
+
+    </div>
+
+    <script>
+
+        // Find the search input
+        const searchLanguage = document.getElementById("searchLanguage");
+
+        // Find every language button
+        const languageButtons = document.querySelectorAll(".language");
+
+        // Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Store selected language
+        let selectedLanguage = "";
+
+        // Select a language
+        languageButtons.forEach(function(button){
+
+            button.addEventListener("click", function(){
+
+                // Remove selection
+                languageButtons.forEach(function(item){
+
+                    item.classList.remove("bg-blue-600");
+                    item.classList.remove("text-white");
+
+                });
+
+                // Highlight clicked language
+                button.classList.add("bg-blue-600");
+                button.classList.add("text-white");
+
+                // Save language
+                selectedLanguage = button.textContent.trim();
+
+            });
+
+        });
+
+        // Search languages
+        searchLanguage.addEventListener("keyup", function(){
+
+            const searchText = searchLanguage.value.toLowerCase();
+
+            languageButtons.forEach(function(button){
+
+                const language = button.textContent.toLowerCase();
+
+                if(language.includes(searchText)){
+
+                    button.style.display = "block";
+
+                }else{
+
+                    button.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+        // Continue
+        continueButton.addEventListener("click", function(){
+
+            if(selectedLanguage === ""){
+
+                alert("Please select a language.");
+
+                return;
+
+            }
+
+            localStorage.setItem("language", selectedLanguage);
+
+            window.location.href = "onboarding-theme.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

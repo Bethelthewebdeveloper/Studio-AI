@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>AI Experience | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600">
+            Step 6 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="bg-blue-600 h-2 rounded-full"
+                style="width:75%;">
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <a
+            href="onboarding-tools.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            How experienced are you with AI?
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-2">
+            Select the option that best describes your current experience.
+        </p>
+
+        <!-- Experience Options -->
+        <div class="space-y-4 mt-8">
+
+            <button class="experience w-full border rounded-xl p-4 text-left">
+                🌱 Beginner
+            </button>
+
+            <button class="experience w-full border rounded-xl p-4 text-left">
+                🚀 Intermediate
+            </button>
+
+            <button class="experience w-full border rounded-xl p-4 text-left">
+                🧠 Advanced
+            </button>
+
+        </div>
+
+        <!-- Continue Button -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700 transition"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get all experience buttons
+        const experienceButtons = document.querySelectorAll(".experience");
+
+        // Get the Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Store the selected experience
+        let selectedExperience = "";
+
+        // Add click event to each experience button
+        experienceButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                // Remove the selected style from all buttons
+                experienceButtons.forEach(function (item) {
+
+                    item.classList.remove("bg-blue-600");
+                    item.classList.remove("text-white");
+
+                });
+
+                // Add the selected style to the clicked button
+                button.classList.add("bg-blue-600");
+                button.classList.add("text-white");
+
+                // Save the selected experience
+                selectedExperience = button.textContent.trim();
+
+            });
+
+        });
+
+        // Continue button
+        continueButton.addEventListener("click", function () {
+
+            if (selectedExperience === "") {
+
+                alert("Please select your AI experience.");
+
+                return;
+
+            }
+
+            // Save the experience
+            localStorage.setItem("experience", selectedExperience);
+
+            // Go to the next page
+            window.location.href = "onboarding-language.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

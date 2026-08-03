@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>Your Goals | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-2xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600">
+            Step 4 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="h-2 bg-blue-600 rounded-full"
+                style="width:50%;">
+            </div>
+
+        </div>
+
+        <!-- Back -->
+        <a
+            href="onboarding-occupation.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            What do you want to use Bethel Studio AI for?
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-2">
+            You can choose more than one option.
+        </p>
+
+        <!-- Goal Buttons -->
+        <div class="grid grid-cols-2 gap-4 mt-8">
+
+            <button class="goal border rounded-xl p-4">💬 AI Chat</button>
+            <button class="goal border rounded-xl p-4">💻 Coding</button>
+            <button class="goal border rounded-xl p-4">✍️ Writing</button>
+            <button class="goal border rounded-xl p-4">🎨 Branding</button>
+            <button class="goal border rounded-xl p-4">📢 Marketing</button>
+            <button class="goal border rounded-xl p-4">📱 Content Creation</button>
+            <button class="goal border rounded-xl p-4">📚 Studying</button>
+            <button class="goal border rounded-xl p-4">🔍 Research</button>
+
+        </div>
+
+        <!-- Continue Button -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get every goal button
+        const goalButtons = document.querySelectorAll(".goal");
+
+        // Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Store selected goals
+        let selectedGoals = [];
+
+        // Check each button
+        goalButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                // Toggle button color
+                button.classList.toggle("bg-blue-600");
+                button.classList.toggle("text-white");
+
+                // Get button text
+                const goal = button.textContent.trim();
+
+                // Check if already selected
+                if (selectedGoals.includes(goal)) {
+
+                    // Remove it
+                    selectedGoals = selectedGoals.filter(function (item) {
+
+                        return item !== goal;
+
+                    });
+
+                } else {
+
+                    // Add it
+                    selectedGoals.push(goal);
+
+                }
+
+            });
+
+        });
+
+        // Continue
+        continueButton.addEventListener("click", function () {
+
+            if (selectedGoals.length === 0) {
+
+                alert("Please choose at least one goal.");
+
+                return;
+
+            }
+
+            localStorage.setItem("goals", JSON.stringify(selectedGoals));
+
+            window.location.href = "onboarding-tools.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

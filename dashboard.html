@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: "#6366F1",
+                        secondary: "#8B5CF6"
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+    <style>
+
+        body{
+
+            font-family: Arial, sans-serif;
+            background:#020617;
+
+        }
+
+        .glass{
+
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,.12);
+
+        }
+
+        .icon-btn{
+
+            transition:.3s;
+
+        }
+
+        .icon-btn:hover{
+
+            transform:translateY(-2px);
+
+            background:rgba(99,102,241,.25);
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-slate-950 text-white">
+
+<!-- ===================================
+            TOP NAVIGATION
+=================================== -->
+
+<header class="fixed top-0 left-0 w-full glass z-50">
+
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <!-- Logo -->
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+
+                B
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold">
+
+                    Bethel Studio AI
+
+                </h1>
+
+                <p class="text-sm text-gray-400">
+
+                    AI Workspace
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="hidden md:flex flex-1 max-w-xl mx-8">
+
+            <input
+                type="text"
+                placeholder="🔍 Search chats, projects or ask AI..."
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-5 py-3 focus:outline-none focus:border-indigo-500">
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="flex items-center gap-3">
+
+            <!-- Notifications -->
+
+            <button class="icon-btn glass w-12 h-12 rounded-xl">
+
+                🔔
+
+            </button>
+
+            <!-- Settings -->
+
+            <button class="icon-btn glass w-12 h-12 rounded-xl">
+
+                ⚙️
+
+            </button>
+
+            <!-- Profile -->
+
+            <button class="icon-btn glass flex items-center gap-3 px-4 py-2 rounded-xl">
+
+                <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold">
+
+                    U
+
+                </div>
+
+                <span class="hidden lg:block">
+
+                    My Account
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ===================================
+        DASHBOARD CONTENT STARTS HERE
+=================================== -->
+
+
+<main class="pt-28">
+    <!-- ===================================
+        DASHBOARD HERO
+=================================== -->
+
+<section class="py-10">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid lg:grid-cols-3 gap-8">
+
+            <!-- Welcome Card -->
+
+            <div class="lg:col-span-2 glass rounded-3xl p-8">
+
+                <span class="text-indigo-400 font-semibold">
+
+                    👋 Welcome Back
+
+                </span>
+
+                <h1 class="text-4xl lg:text-5xl font-bold mt-4">
+
+                    Good Morning,
+
+                    <span id="userName">
+
+                        User
+
+                    </span>
+
+                    ☀️
+
+                </h1>
+
+                <p class="text-gray-400 text-lg mt-6 leading-8">
+
+                    Welcome back to Bethel Studio AI.
+                    Your AI workspace is ready to help you learn,
+                    create, build projects, and achieve your goals.
+
+                </p>
+
+                <!-- Today's Quote -->
+
+                <div class="glass rounded-2xl p-5 mt-8">
+
+                    <h3 class="font-semibold text-lg">
+
+                        💡 Today's Inspiration
+
+                    </h3>
+
+                    <p class="text-gray-400 mt-3">
+
+                        "Small progress every day leads to big results."
+
+                    </p>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="flex flex-wrap gap-4 mt-8">
+
+                    <button class="px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:scale-105 transition">
+
+                        🤖 Ask AI
+
+                    </button>
+
+                    <button class="glass px-8 py-4 rounded-xl hover:border-indigo-500 transition">
+
+                        💬 Continue Last Chat
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Productivity Card -->
+
+            <div class="glass rounded-3xl p-8">
+
+                <h2 class="text-2xl font-bold">
+
+                    📊 Today's Progress
+
+                </h2>
+
+                <div class="mt-8 space-y-6">
+
+                    <div>
+
+                        <div class="flex justify-between mb-2">
+
+                            <span>Tasks Completed</span>
+
+                            <span>3 / 5</span>
+
+                        </div>
+
+                        <div class="w-full bg-slate-700 h-3 rounded-full">
+
+                            <div class="bg-green-500 h-3 rounded-full w-3/5"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="flex justify-between mb-2">
+
+                            <span>Workspace Setup</span>
+
+                            <span>100%</span>
+
+                        </div>
+
+                        <div class="w-full bg-slate-700 h-3 rounded-full">
+
+                            <div class="bg-indigo-500 h-3 rounded-full w-full"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="glass rounded-2xl p-5 mt-8">
+
+                    <h3 class="font-semibold">
+
+                        🔥 Daily Streak
+
+                    </h3>
+
+                    <p class="text-4xl font-bold mt-3">
+
+                        1 Day
+
+                    </p>
+
+                    <p class="text-gray-400 mt-2">
+
+                        Keep learning every day to grow your streak.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================
+        QUICK ACTIONS
+=================================== -->
+
+<section class="pb-20">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+
+        <div class="flex items-center justify-between mb-8">
+
+            <div>
+
+                <h2 class="text-3xl font-bold">
+
+                    ⚡ Quick Actions
+
+                </h2>
+
+                <p class="text-gray-400 mt-2">
+
+                    Choose an AI workspace to begin.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Action Cards -->
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- New Chat -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">💬</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    New Chat
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Start a conversation with your AI assistant.
+
+                </p>
+
+            </div>
+
+            <!-- Study -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">🎓</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Study Assistant
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Learn faster with AI-powered study support.
+
+                </p>
+
+            </div>
+
+            <!-- Coding -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">💻</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Coding Assistant
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Build websites, apps, and solve coding problems.
+
+                </p>
+
+            </div>
+
+            <!-- Design -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">🎨</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Design Studio
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Create logos, branding, and creative designs.
+
+                </p>
+
+            </div>
+
+            <!-- Writing -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">✍️</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Document Writer
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Write reports, essays, proposals, and documents.
+
+                </p>
+
+            </div>
+
+            <!-- Marketing -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">📈</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Marketing Hub
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Plan campaigns and grow your business.
+
+                </p>
+
+            </div>
+
+            <!-- Image Generation -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">🖼️</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    Image Creator
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Generate AI-powered images from text prompts.
+
+                </p>
+
+                <span class="inline-block mt-4 text-xs px-3 py-1 rounded-full bg-indigo-600">
+
+                    Coming Soon
+
+                </span>
+
+            </div>
+
+            <!-- Projects -->
+
+            <div class="glass rounded-2xl p-6 cursor-pointer hover:scale-105 hover:border-indigo-500 transition">
+
+                <div class="text-5xl">📁</div>
+
+                <h3 class="text-xl font-bold mt-5">
+
+                    My Projects
+
+                </h3>
+
+                <p class="text-gray-400 mt-3">
+
+                    Open and continue your saved AI projects.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     MEET YOUR AI TEAM SECTION
+=========================== -->
+<section class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- Heading -->
+    <div class="text-center mb-10">
+        <h2 class="text-4xl font-bold text-gray-800">
+            Meet Your AI Team
+        </h2>
+
+        <p class="text-gray-500 mt-3">
+            Choose an AI assistant to help you complete tasks faster.
+        </p>
+    </div>
+
+    <!-- AI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- AI Chat -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                🤖
+            </div>
+
+            <h3 class="text-xl font-bold">
+                AI Chat
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Ask questions, write content, solve problems and get instant answers.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                Open Assistant
+            </button>
+
+        </div>
+
+        <!-- Image Generator -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                🎨
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Image Generator
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Create logos, artwork, posters and stunning AI-generated images.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700">
+                Create Image
+            </button>
+
+        </div>
+
+        <!-- Code Assistant -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                💻
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Code Assistant
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Generate HTML, CSS, JavaScript, Python and many more programming languages.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+                Start Coding
+            </button>
+
+        </div>
+
+        <!-- Video AI -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                🎬
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Video Creator
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Turn your ideas into engaging AI videos with scripts, voice and animations.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700">
+                Create Video
+            </button>
+
+        </div>
+
+        <!-- Voice Assistant -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                🎤
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Voice AI
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Convert text into natural speech or chat using your voice.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-pink-600 text-white py-3 rounded-lg hover:bg-pink-700">
+                Talk Now
+            </button>
+
+        </div>
+
+        <!-- Translator -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                🌍
+            </div>
+
+            <h3 class="text-xl font-bold">
+                AI Translator
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Instantly translate text into multiple languages with AI.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700">
+                Translate
+            </button>
+
+        </div>
+
+        <!-- Marketing AI -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                📈
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Marketing AI
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Generate social media posts, ads, SEO content and marketing campaigns.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-yellow-500 text-white py-3 rounded-lg hover:bg-yellow-600">
+                Create Campaign
+            </button>
+
+        </div>
+
+        <!-- Business AI -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+
+            <div class="text-5xl mb-4">
+                💼
+            </div>
+
+            <h3 class="text-xl font-bold">
+                Business AI
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+                Create business plans, proposals, invoices and professional documents.
+            </p>
+
+            <button
+                class="mt-6 w-full bg-gray-800 text-white py-3 rounded-lg hover:bg-black">
+                Open Workspace
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- We will build the dashboard here -->
+
+    <!-- =========================================
+        AI WORKSPACE
+========================================== -->
+<section class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- Section Title -->
+    <div class="mb-8">
+        <h2 class="text-4xl font-bold text-gray-800">
+            AI Workspace
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            Ask Bethel Studio AI anything and create amazing content.
+        </p>
+    </div>
+
+    <!-- Workspace Container -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- ================= LEFT PANEL ================= -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <!-- Top Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- AI Model -->
+                <div>
+                    <label class="block mb-2 font-semibold">
+                        AI Model
+                    </label>
+
+                    <select class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>GPT-5.5</option>
+                        <option>Fast AI</option>
+                        <option>Image AI</option>
+                        <option>Video AI</option>
+                        <option>Code AI</option>
+                    </select>
+                </div>
+
+                <!-- Language -->
+                <div>
+                    <label class="block mb-2 font-semibold">
+                        Language
+                    </label>
+
+                    <select class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>English</option>
+                        <option>French</option>
+                        <option>Spanish</option>
+                        <option>Arabic</option>
+                        <option>Chinese</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Creativity -->
+            <div class="mt-6">
+
+                <label class="block mb-2 font-semibold">
+                    Creativity Level
+                </label>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="70"
+                    class="w-full">
+
+            </div>
+
+            <!-- Prompt -->
+            <div class="mt-6">
+
+                <label class="block mb-2 font-semibold">
+                    Your Prompt
+                </label>
+
+                <textarea
+                    rows="10"
+                    placeholder="Ask Bethel Studio AI anything..."
+                    class="w-full border rounded-xl p-4 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+            </div>
+
+            <!-- Upload & Voice -->
+            <div class="flex flex-wrap gap-4 mt-6">
+
+                <button class="bg-gray-200 px-5 py-3 rounded-lg hover:bg-gray-300">
+                    📎 Upload File
+                </button>
+
+                <button class="bg-gray-200 px-5 py-3 rounded-lg hover:bg-gray-300">
+                    🎤 Voice Input
+                </button>
+
+            </div>
+
+            <!-- Generate -->
+            <button
+                class="w-full mt-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl text-lg font-bold hover:opacity-90 transition">
+
+                ✨ Generate Response
+
+            </button>
+
+        </div>
+
+        <!-- ================= RIGHT PANEL ================= -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <h3 class="text-2xl font-bold mb-4">
+                AI Response
+            </h3>
+
+            <div class="border rounded-xl p-5 h-[420px] overflow-y-auto bg-gray-50">
+
+                <p class="text-gray-500">
+                    Your AI response will appear here...
+                </p>
+
+            </div>
+
+            <!-- Response Actions -->
+            <div class="flex flex-wrap gap-3 mt-6">
+
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+                    📋 Copy
+                </button>
+
+                <button class="bg-green-600 text-white px-4 py-2 rounded-lg">
+                    💾 Save
+                </button>
+
+                <button class="bg-yellow-500 text-white px-4 py-2 rounded-lg">
+                    🔄 Regenerate
+                </button>
+
+                <button class="bg-purple-600 text-white px-4 py-2 rounded-lg">
+                    ⬇ Download
+                </button>
+
+                <button class="bg-pink-600 text-white px-4 py-2 rounded-lg">
+                    📤 Share
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     SUGGESTED PROMPTS
+========================================= -->
+<section class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Section Heading -->
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">
+            💡 Suggested Prompts
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            Click a prompt to quickly get started.
+        </p>
+    </div>
+
+    <!-- Prompt Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">🌐</div>
+            <h3 class="font-bold text-lg">Build a Website</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Create responsive websites using HTML, Tailwind CSS, and JavaScript.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">🎨</div>
+            <h3 class="font-bold text-lg">Create a Logo</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Generate a professional logo for your brand or business.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">💻</div>
+            <h3 class="font-bold text-lg">Generate Code</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Build HTML, CSS, JavaScript, Python, and more.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">📝</div>
+            <h3 class="font-bold text-lg">Write an Article</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Generate blogs, essays, reports, and creative content.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">📈</div>
+            <h3 class="font-bold text-lg">Marketing Plan</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Create marketing strategies, ads, and social media campaigns.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">📄</div>
+            <h3 class="font-bold text-lg">Summarize a PDF</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Upload a document and get a quick summary.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">🌍</div>
+            <h3 class="font-bold text-lg">Translate Text</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Translate text into multiple languages instantly.
+            </p>
+        </button>
+
+        <button class="prompt-card bg-white shadow-lg rounded-xl p-5 text-left hover:shadow-xl transition">
+            <div class="text-3xl mb-3">🎬</div>
+            <h3 class="font-bold text-lg">Create a Video</h3>
+            <p class="text-gray-500 text-sm mt-2">
+                Generate scripts and ideas for AI-powered videos.
+            </p>
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+</body>
+
+</html>

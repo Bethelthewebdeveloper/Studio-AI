@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Welcome | Bethel Studio AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <!-- Main Card -->
+
+    <div class="bg-white w-11/12 max-w-2xl rounded-3xl shadow-xl p-8 text-center">
+
+        <!-- Success Icon -->
+
+        <div class="text-6xl">
+            🎉
+        </div>
+
+        <!-- Heading -->
+
+        <h1
+            id="welcomeMessage"
+            class="text-4xl font-bold text-gray-800 mt-6"
+        >
+            Welcome!
+        </h1>
+
+        <!-- Description -->
+
+        <p class="text-gray-600 mt-3">
+
+            Your workspace is almost ready.
+
+        </p>
+
+        <!-- Summary -->
+
+        <div
+            class="bg-gray-100 rounded-xl p-6 mt-8 text-left space-y-3"
+        >
+
+            <p>
+                <strong>Occupation:</strong>
+                <span id="occupation"></span>
+            </p>
+
+            <p>
+                <strong>Goals:</strong>
+                <span id="goals"></span>
+            </p>
+
+            <p>
+                <strong>AI Tools:</strong>
+                <span id="tools"></span>
+            </p>
+
+            <p>
+                <strong>Experience:</strong>
+                <span id="experience"></span>
+            </p>
+
+            <p>
+                <strong>Language:</strong>
+                <span id="language"></span>
+            </p>
+
+            <p>
+                <strong>Theme:</strong>
+                <span id="theme"></span>
+            </p>
+
+        </div>
+
+        <!-- Loading -->
+
+        <div class="mt-8">
+
+            <p class="text-blue-600">
+
+                Setting up your workspace...
+
+            </p>
+
+            <div
+                class="w-full bg-gray-200 rounded-full h-2 mt-4"
+            >
+
+                <div
+                    id="loadingBar"
+                    class="bg-blue-600 h-2 rounded-full"
+                    style="width:0%;"
+                ></div>
+
+            </div>
+
+        </div>
+
+        <!-- Button -->
+
+        <button
+            id="enterButton"
+            disabled
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 opacity-50"
+        >
+
+            Enter Bethel Studio AI
+
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get data from localStorage
+        const userName = localStorage.getItem("userName");
+        const occupation = localStorage.getItem("occupation");
+        const goals = JSON.parse(localStorage.getItem("goals"));
+        const tools = JSON.parse(localStorage.getItem("tools"));
+        const experience = localStorage.getItem("experience");
+        const language = localStorage.getItem("language");
+        const theme = localStorage.getItem("theme");
+
+        // Welcome message
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + userName + "!";
+
+        // Show user information
+        document.getElementById("occupation").textContent = occupation;
+        document.getElementById("goals").textContent = goals.join(", ");
+        document.getElementById("tools").textContent = tools.join(", ");
+        document.getElementById("experience").textContent = experience;
+        document.getElementById("language").textContent = language;
+        document.getElementById("theme").textContent = theme;
+
+        // Progress bar
+        const loadingBar = document.getElementById("loadingBar");
+
+        const enterButton = document.getElementById("enterButton");
+
+        let progress = 0;
+
+        const loading = setInterval(function(){
+
+            progress++;
+
+            loadingBar.style.width = progress + "%";
+
+            if(progress === 100){
+
+                clearInterval(loading);
+
+                enterButton.disabled = false;
+
+                enterButton.classList.remove("opacity-50");
+
+            }
+
+        },30);
+
+        // Open Dashboard
+
+        enterButton.addEventListener("click", function(){
+
+            window.location.href = "ai-home.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

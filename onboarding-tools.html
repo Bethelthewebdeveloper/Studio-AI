@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>Choose Your AI Tools | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-3xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600">
+            Step 5 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="bg-blue-600 h-2 rounded-full"
+                style="width:62.5%;">
+            </div>
+
+        </div>
+
+        <!-- Back -->
+        <a
+            href="onboarding-goals.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            Which AI tools would you like to use first?
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-2">
+            Select one or more tools to personalize your workspace.
+        </p>
+
+        <!-- Tool Buttons -->
+        <div class="grid grid-cols-2 gap-4 mt-8">
+
+            <button class="tool border rounded-xl p-4">🤖 AI Chat</button>
+
+            <button class="tool border rounded-xl p-4">✍️ Writing Assistant</button>
+
+            <button class="tool border rounded-xl p-4">💻 Coding Assistant</button>
+
+            <button class="tool border rounded-xl p-4">🎨 Brand Studio</button>
+
+            <button class="tool border rounded-xl p-4">📢 Marketing Studio</button>
+
+            <button class="tool border rounded-xl p-4">📄 Document AI</button>
+
+            <button class="tool border rounded-xl p-4">🖼️ AI Image Generator</button>
+
+            <button class="tool border rounded-xl p-4">📊 Data Analysis</button>
+
+        </div>
+
+        <!-- Continue Button -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700 transition"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get all tool buttons
+        const toolButtons = document.querySelectorAll(".tool");
+
+        // Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Store selected tools
+        let selectedTools = [];
+
+        // Add click event to every tool button
+        toolButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                // Highlight or remove highlight
+                button.classList.toggle("bg-blue-600");
+                button.classList.toggle("text-white");
+
+                // Get the tool name
+                const tool = button.textContent.trim();
+
+                // Check if already selected
+                if (selectedTools.includes(tool)) {
+
+                    // Remove the tool
+                    selectedTools = selectedTools.filter(function (item) {
+
+                        return item !== tool;
+
+                    });
+
+                } else {
+
+                    // Add the tool
+                    selectedTools.push(tool);
+
+                }
+
+            });
+
+        });
+
+        // Continue button
+        continueButton.addEventListener("click", function () {
+
+            if (selectedTools.length === 0) {
+
+                alert("Please select at least one AI tool.");
+
+                return;
+
+            }
+
+            // Save selected tools
+            localStorage.setItem("tools", JSON.stringify(selectedTools));
+
+            // Open the next page
+            window.location.href = "onboarding-experience.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>Your Occupation | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-2xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600">
+            Step 3 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="h-2 bg-blue-600 rounded-full"
+                style="width:37.5%;">
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <a
+            href="onboarding-name.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            What best describes you?
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-2">
+            Choose the option that matches you the most.
+        </p>
+
+        <!-- Options -->
+        <div id="occupationList" class="grid grid-cols-2 gap-4 mt-8">
+
+            <button class="occupation border rounded-xl p-4">
+                🎓 Student
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                💻 Frontend Developer
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                🎨 Graphic Designer
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                📱 Content Creator
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                📢 Digital Marketer
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                🚀 Entrepreneur
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                🏢 Business Owner
+            </button>
+
+            <button class="occupation border rounded-xl p-4">
+                ✨ Other
+            </button>
+
+        </div>
+
+        <!-- Continue Button -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get all occupation buttons
+        const occupations = document.querySelectorAll(".occupation");
+
+        // Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Variable to store the selected occupation
+        let selectedOccupation = "";
+
+        // Loop through each button
+        occupations.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                // Remove blue color from every button
+                occupations.forEach(function (item) {
+
+                    item.classList.remove("bg-blue-600");
+                    item.classList.remove("text-white");
+
+                });
+
+                // Add blue color to the clicked button
+                button.classList.add("bg-blue-600");
+                button.classList.add("text-white");
+
+                // Save the selected text
+                selectedOccupation = button.textContent.trim();
+
+            });
+
+        });
+
+        // Continue Button
+        continueButton.addEventListener("click", function () {
+
+            if (selectedOccupation === "") {
+
+                alert("Please select an occupation.");
+
+                return;
+
+            }
+
+            localStorage.setItem("occupation", selectedOccupation);
+
+            window.location.href = "onboarding-goals.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

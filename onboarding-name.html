@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>Your Name | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-lg rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600 mb-2">
+            Step 2 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full">
+
+            <div
+                class="h-2 bg-blue-600 rounded-full"
+                style="width:25%;">
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <a
+            href="welcome.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            What should we call you?
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-3">
+            Enter your name so we can personalize your experience.
+        </p>
+
+        <!-- Name Input -->
+        <input
+            type="text"
+            id="userName"
+            placeholder="Enter your name"
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 mt-6 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+
+        <!-- Continue Button -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-6 hover:bg-blue-700 transition"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Select the input
+        const userName = document.getElementById("userName");
+
+        // Select the button
+        const continueButton = document.getElementById("continueButton");
+
+        // Run this code when the button is clicked
+        continueButton.addEventListener("click", function () {
+
+            // Remove spaces from the beginning and end
+            const name = userName.value.trim();
+
+            // Check if the input is empty
+            if (name === "") {
+
+                alert("Please enter your name.");
+
+                return;
+
+            }
+
+            // Save the name
+            localStorage.setItem("userName", name);
+
+            // Open the next page
+            window.location.href = "onboarding-occupation.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

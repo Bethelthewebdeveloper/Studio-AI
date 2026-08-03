@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page Title -->
+    <title>Choose Theme | Bethel Studio AI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Card -->
+    <div class="bg-white w-11/12 max-w-xl rounded-3xl shadow-xl p-8">
+
+        <!-- Progress -->
+        <p class="text-sm text-blue-600">
+            Step 8 of 8
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-gray-200 rounded-full mt-2">
+
+            <div
+                class="bg-blue-600 h-2 rounded-full"
+                style="width:100%;">
+            </div>
+
+        </div>
+
+        <!-- Back -->
+        <a
+            href="onboarding-language.html"
+            class="inline-block mt-6 text-blue-600 hover:underline"
+        >
+            ← Back
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-gray-800 mt-6">
+            Choose Your Theme
+        </h1>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-2">
+            Select the appearance you want to use in Bethel Studio AI.
+        </p>
+
+        <!-- Theme Options -->
+        <div class="space-y-4 mt-8">
+
+            <button class="theme w-full border rounded-xl p-4 text-left">
+                ☀️ Light Mode
+            </button>
+
+            <button class="theme w-full border rounded-xl p-4 text-left">
+                🌙 Dark Mode
+            </button>
+
+            <button class="theme w-full border rounded-xl p-4 text-left">
+                💻 System Default
+            </button>
+
+        </div>
+
+        <!-- Continue -->
+        <button
+            id="continueButton"
+            class="w-full bg-blue-600 text-white py-3 rounded-xl mt-8 hover:bg-blue-700 transition"
+        >
+            Continue
+        </button>
+
+    </div>
+
+    <script>
+
+        // Get all theme buttons
+        const themeButtons = document.querySelectorAll(".theme");
+
+        // Get the Continue button
+        const continueButton = document.getElementById("continueButton");
+
+        // Store the selected theme
+        let selectedTheme = "";
+
+        // Loop through every theme button
+        themeButtons.forEach(function(button){
+
+            button.addEventListener("click", function(){
+
+                // Remove the blue background from every button
+                themeButtons.forEach(function(item){
+
+                    item.classList.remove("bg-blue-600");
+                    item.classList.remove("text-white");
+
+                });
+
+                // Highlight the selected button
+                button.classList.add("bg-blue-600");
+                button.classList.add("text-white");
+
+                // Save the selected theme
+                selectedTheme = button.textContent.trim();
+
+            });
+
+        });
+
+        // Continue button
+        continueButton.addEventListener("click", function(){
+
+            if(selectedTheme === ""){
+
+                alert("Please choose a theme.");
+
+                return;
+
+            }
+
+            // Save the selected theme
+            localStorage.setItem("theme", selectedTheme);
+
+            // Go to the finish page
+            window.location.href = "onboarding-finish.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
