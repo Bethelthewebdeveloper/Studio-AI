@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your AI Workspace | Bethel Studio AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366F1",
+                        secondary: "#8B5CF6"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #020617;
+        }
+        .glass {
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, .12);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #6366F1, #8B5CF6);
+            transition: .3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, .35);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+                    B
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">Bethel Studio AI</h1>
+                    <p class="text-sm text-gray-400">Intelligent AI Workspace</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="glass px-4 py-2 rounded-lg hover:scale-105 transition">
+                    Change Theme
+                </button>
+                <a href="login.html" class="px-5 py-2 rounded-xl border border-slate-700 hover:border-indigo-500 transition">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center pt-28 pb-16">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+                <div>
+                    <span class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm">
+                        🚀 Welcome to Bethel Studio AI
+                    </span>
+
+                    <h1 class="text-5xl font-bold leading-tight mt-8">
+                        Create Your
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
+                            AI Workspace
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-300 text-lg leading-8 mt-8">
+                        Join thousands of future creators, students, developers, entrepreneurs, and professionals using one intelligent AI workspace to learn, build, create, and solve problems.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 mt-10">
+                        <div class="glass rounded-xl p-4">
+                            🎓 <strong>Learn</strong>
+                            <p class="text-sm text-gray-400 mt-2">Study smarter with personalized AI guidance.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            💼 <strong>Build</strong>
+                            <p class="text-sm text-gray-400 mt-2">Turn business ideas into reality.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            💻 <strong>Code</strong>
+                            <p class="text-sm text-gray-400 mt-2">Learn programming and build projects.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            ✍️ <strong>Create</strong>
+                            <p class="text-sm text-gray-400 mt-2">Generate content, documents, and more.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 mt-10 border border-green-500/30">
+                        <h3 class="text-xl font-semibold flex items-center gap-2">
+                            🔒 Secure & Private
+                        </h3>
+                        <p class="text-gray-400 mt-3 leading-7">
+                            Your account and conversations are protected. Your personal AI workspace belongs to you.
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-6 mt-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-semibold">AI Preview</h3>
+                            <span class="text-green-400">● Online</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-slate-800 rounded-xl p-4">
+                                👤 Help me build my first business.
+                            </div>
+                            <div class="bg-indigo-500/20 border border-indigo-500 rounded-xl p-4">
+                                🤖 Absolutely! Let's start by understanding your idea and creating a step-by-step plan to launch your business successfully.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-8 lg:p-10">
+                    <h2 class="text-3xl font-bold">Create Your AI Workspace</h2>
+                    <p class="text-gray-400 mt-3">
+                        Create your free Bethel Studio AI account and start your AI journey today.
+                    </p>
+
+                    <form id="signupForm" class="mt-8 space-y-6">
+                        <div>
+                            <label class="block mb-2 font-medium">Full Name</label>
+                            <input id="fullName" type="text" placeholder="Enter your full name"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">Email Address</label>
+                            <input id="email" type="email" placeholder="Enter your email"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">Password</label>
+                            <input id="password" type="password" placeholder="Create a password"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block mb-2 font-medium">Confirm Password</label>
+                            <input id="confirmPassword" type="password" placeholder="Confirm your password"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:outline-none">
+
+                            <div class="flex items-center gap-2 mt-3">
+                                <input type="checkbox" id="showPassword">
+                                <label for="showPassword" class="text-gray-400 text-sm cursor-pointer">
+                                    Show Passwords
+                                </label>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Password Strength</span>
+                                    <span id="strengthText" class="text-red-400">Weak</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2 mt-2">
+                                    <div id="strengthBar" class="bg-red-500 h-2 rounded-full w-1/4 transition-all duration-300"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="terms" class="mt-1">
+                            <label for="terms" class="text-gray-400 text-sm cursor-pointer">
+                                I agree to the <a href="#" class="text-indigo-400 hover:underline">Terms of Service</a> and <a href="#" class="text-indigo-400 hover:underline">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-4 rounded-xl text-lg font-semibold">
+                            🚀 Create AI Workspace
+                        </button>
+                    </form>
+
+                    <div class="flex items-center my-8">
+                        <div class="flex-1 border-t border-slate-700"></div>
+                        <span class="px-4 text-gray-400 text-sm">OR</span>
+                        <div class="flex-1 border-t border-slate-700"></div>
+                    </div>
+
+                    <button class="w-full py-4 rounded-xl border border-slate-700 hover:border-indigo-500 transition">
+                        🔵 Continue with Google <span class="text-sm text-gray-400">(Coming Soon)</span>
+                    </button>
+
+                    <p class="text-center text-gray-400 mt-8">
+                        Already have an account? <a href="login.html" class="text-indigo-400 hover:underline">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const signupForm = document.getElementById("signupForm");
+        const fullNameInput = document.getElementById("fullName");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput = document.getElementById("confirmPassword");
+        const showPassword = document.getElementById("showPassword");
+        const terms = document.getElementById("terms");
+
+        // Form Submit Handler
+        signupForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const fullName = fullNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // Form Validations
+            if (fullName === "") {
+                alert("Please enter your full name.");
+                return;
+            }
+
+            if (email === "" || !email.includes("@")) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            if (password.length < 8) {
+                alert("Password must be at least 8 characters long.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return;
+            }
+
+            if (!terms.checked) {
+                alert("Please agree to the Terms of Service.");
+                return;
+            }
+
+           //Register User
+           registerUser(fullName, email, password);
+
+            // Redirect to welcome page
+            window.location.href = "welcome.html";
+        });
+
+        // Toggle Password Visibility
+        showPassword.addEventListener("change", function () {
+            const type = showPassword.checked ? "text" : "password";
+            passwordInput.type = type;
+            confirmPasswordInput.type = type;
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", function () {
+            document.documentElement.classList.toggle("dark");
+        });
+
+        // Password Strength Checker
+        const strengthBar = document.getElementById("strengthBar");
+        const strengthText = document.getElementById("strengthText");
+
+        passwordInput.addEventListener("input", function () {
+            const val = passwordInput.value;
+
+            if (val.length === 0) {
+                strengthText.textContent = "Weak";
+                strengthBar.className = "bg-red-500 h-2 rounded-full w-1/4";
+            } else if (val.length < 6) {
+                strengthText.textContent = "Weak";
+                strengthBar.className = "bg-red-500 h-2 rounded-full w-1/4 transition-all duration-300";
+            } else if (val.length < 10) {
+                strengthText.textContent = "Medium";
+                strengthBar.className = "bg-yellow-500 h-2 rounded-full w-2/4 transition-all duration-300";
+            } else {
+                strengthText.textContent = "Strong";
+                strengthBar.className = "bg-green-500 h-2 rounded-full w-full transition-all duration-300";
+            }
+        });
+    </script>
+</body>
+</html>
